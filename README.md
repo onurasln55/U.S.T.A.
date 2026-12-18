@@ -34,7 +34,3 @@ python3 zerohour.py https://sahte-site.example              # gerçek bildirim
 ```
 
 Başarı yalnızca HTTP başarılıysa ve USTA hiçbir URL için hata dönmediyse bildirilir. Kurum proxy'si için `--ca-bundle`.
-
-## Not
-
-Token, anahtar, `dxlclient.config` ve log dosyaları repoya eklenmemelidir (`.gitignore`).
