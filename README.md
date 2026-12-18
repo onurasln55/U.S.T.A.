@@ -13,14 +13,14 @@ PRODAFT USTA API'si için kod desteği.
 
 Gereksinimler: `resilient`, `requests`, `dxlclient`, `dxltieclient`
 
-Betikle aynı dizinde şu dosyalar aranır:
+Kodla aynı dizinde şu dosyalar olmalı:
 
-- `dxlclient.config`: OpenDXL provizyon dosyası (TIE bağlantısı için)
-- `usta.log`: çalışma günlüğü (otomatik oluşur)
+- `dxlclient.config`: OpenDXL config dosyası (TIE bağlantısı için)
+- `usta.log`: log dosyası (yoksa kendisi oluşturur)
 
 Çalıştırmadan önce doldurulacak yerler:
 
-- Betik içindeki `Authorization: Bearer ` satırlarına USTA API token'ı
+- Kod içindeki `Authorization: Bearer ` satırlarına USTA API token'ı
 - `VIRUSTOTAL_API_KEYS` listesine bir veya daha fazla VirusTotal anahtarı (birden fazla anahtar sıralı kullanılır, anahtar başına 4 istek/dk)
 
 Hash'ler en az `VT_MALICIOUS_THRESHOLD` (varsayılan 3) motor "malicious" derse TIE'a yazılır.

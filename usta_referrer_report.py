@@ -4,8 +4,8 @@
 USTA'ya phishing referrer bildirimi (USTA'da "Zero Hour" olarak geçer).
 
 Bir phishing sitesinin bizden veri çektiğini (referrer) tespit ettiğimizde, o
-URL'yi USTA Brand Protection'a bildirir. SOAR'dan gelen URL bu betikle USTA
-tarafına iletilir.
+URL'yi USTA Brand Protection'a bildirir. SOAR'dan gelen URL bu kodla USTA
+tarafına bildirilir.
 
 Kullanım:
     export USTA_API_KEY="..."
