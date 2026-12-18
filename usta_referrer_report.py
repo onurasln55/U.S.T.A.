@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-USTA Zero Hour bildirimi.
+USTA'ya phishing referrer bildirimi (USTA'da "Zero Hour" olarak geçer).
 
-Phishing sitesi bizden veri çektiğinde (referrer), o URL'yi USTA Brand
-Protection üzerinden bildirir. SOAR'dan gelen URL, bu betikle USTA tarafına
-bildirilir.
+Bir phishing sitesinin bizden veri çektiğini (referrer) tespit ettiğimizde, o
+URL'yi USTA Brand Protection'a bildirir. SOAR'dan gelen URL bu betikle USTA
+tarafına iletilir.
 
 Kullanım:
     export USTA_API_KEY="..."
-    python3 zerohour.py --dry-run https://sahte-site.example
-    python3 zerohour.py https://sahte-site.example https://baska.example
+    python3 usta_referrer_report.py --dry-run https://sahte-site.example
+    python3 usta_referrer_report.py https://sahte-site.example https://baska.example
 
 --dry-run ile USTA'ya hiçbir istek GİTMEZ; yalnızca gönderilecek istek
 (token maskelenmiş olarak) ekrana yazılır.
@@ -50,7 +50,7 @@ def url_temizle(urls):
     return gecerli, gecersiz
 
 
-def usta_zerohour(urls, api_key, dry_run=False, verify=True, timeout=TIMEOUT):
+def usta_referrer_report(urls, api_key, dry_run=False, verify=True, timeout=TIMEOUT):
     """
     URL'leri USTA'ya bildirir.
 
@@ -131,7 +131,7 @@ def usta_zerohour(urls, api_key, dry_run=False, verify=True, timeout=TIMEOUT):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="USTA Zero Hour bildirimi")
+    ap = argparse.ArgumentParser(description="USTA phishing referrer bildirimi")
     ap.add_argument("urls", nargs="+", help="bildirilecek phishing/referrer URL'leri")
     ap.add_argument("--api-key", default=os.environ.get("USTA_API_KEY"),
                     help="USTA API anahtarı (varsayılan: USTA_API_KEY ortam değişkeni)")
@@ -150,7 +150,7 @@ def main():
     else:
         verify = True
 
-    sonuc = usta_zerohour(a.urls, a.api_key, dry_run=a.dry_run, verify=verify)
+    sonuc = usta_referrer_report(a.urls, a.api_key, dry_run=a.dry_run, verify=verify)
     for u, (ok, msg) in sonuc["sonuclar"].items():
         print("[{}] {} -> {}".format("OK" if ok else "HATA", u, msg))
     print(sonuc["mesaj"])
